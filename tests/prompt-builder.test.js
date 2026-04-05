@@ -2,27 +2,22 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// Load templates first
+// Load templates and prompt builder via eval (vanilla JS globals)
 const templatesCode = readFileSync('js/templates.js', 'utf-8');
-eval(templatesCode);
-
-// Load prompt builder
 const builderCode = readFileSync('js/prompt-builder.js', 'utf-8');
+eval(templatesCode);
 eval(builderCode);
 
-// Extract for tests
 const PromptBuilder = globalThis.PromptBuilder;
 
 describe('PromptBuilder', () => {
   describe('calculateClipCount', () => {
     it('returns correct count for short text at default speed', () => {
-      // 10 words at 0.5s/word = 5s total = 1 clip
       const count = PromptBuilder.calculateClipCount(10, 0.5);
       assert.equal(count, 1);
     });
 
     it('returns correct count for longer text', () => {
-      // 50 words at 0.5s/word = 25s total = 5 clips (ceil(25/5))
       const count = PromptBuilder.calculateClipCount(50, 0.5);
       assert.equal(count, 5);
     });
@@ -40,19 +35,16 @@ describe('PromptBuilder', () => {
 
   describe('maxWords', () => {
     it('calculates max words based on speed', () => {
-      // 60s max / 0.5s per word = 120 words
       const max = PromptBuilder.maxWords(0.5);
       assert.equal(max, 120);
     });
 
     it('calculates max words at slow speed', () => {
-      // 60s / 1.0s = 60 words
       const max = PromptBuilder.maxWords(1.0);
       assert.equal(max, 60);
     });
 
     it('calculates max words at fast speed', () => {
-      // 60s / 0.3s = 200 words
       const max = PromptBuilder.maxWords(0.3);
       assert.equal(max, 200);
     });
@@ -71,7 +63,6 @@ describe('PromptBuilder', () => {
 
     it('includes scene variant in prompt', () => {
       const prompts = PromptBuilder.buildPrompts('motivational', '#7dd3fc', 1);
-      // Should contain part of a scene variant
       assert.ok(prompts[0].length > 50);
     });
 
