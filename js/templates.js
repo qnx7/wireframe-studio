@@ -1,6 +1,6 @@
 // WireFrame Studio — Template Definitions
 
-const TEMPLATES = {
+globalThis.TEMPLATES = {
   motivational: {
     name: "Motivational",
     icon: "\u{1F9E0}",
@@ -59,7 +59,7 @@ const TEMPLATES = {
   }
 };
 
-const COLOR_MAP = {
+globalThis.COLOR_MAP = {
   "#7dd3fc": "cyan",
   "#c084fc": "purple",
   "#34d399": "green",
@@ -67,6 +67,6 @@ const COLOR_MAP = {
   "#f472b6": "pink"
 };
 
-const FONTS = ["Impact", "Anton", "Bebas Neue", "Oswald", "Montserrat"];
+globalThis.FONTS = ["Impact", "Anton", "Bebas Neue", "Oswald", "Montserrat"];
 
-const ANIMATIONS = ["fade", "zoom", "slide"];
+globalThis.ANIMATIONS = ["fade", "zoom", "slide"];
