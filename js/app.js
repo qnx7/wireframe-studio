@@ -121,10 +121,23 @@ const App = {
         </div>
         <div class="phone-controls">
           <button id="btn-play" class="btn btn-secondary">Play</button>
+          ${s.export.status === 'exporting' ? `
+            <div class="export-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: ${s.export.progress}%"></div>
+              </div>
+              <span class="progress-text">Export: ${s.export.progress}%</span>
+            </div>
+          ` : ''}
         </div>
       </div>
       <div class="preview-info">9:16 Preview</div>
     `;
+
+    const playBtn = document.getElementById('btn-play');
+    if (playBtn) {
+      playBtn.addEventListener('click', () => this.playPreview());
+    }
   },
 
   render() {
